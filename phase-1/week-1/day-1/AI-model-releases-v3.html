@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Recent LLM Releases — 10 Providers · Last 12 Months</title>
+<style>
+  :root{
+    --bg:#0a0c12;--card:#12161f;--card-hi:#171c28;--line:#232a38;--line-soft:#1b2130;
+    --txt:#e8ecf4;--muted:#8b95a8;--dim:#5d6678;
+    --acc:#7c9cff;--acc-2:#a78bfa;--green:#3ddc97;--amber:#f5b34a;--pink:#f472b6;--cyan:#38d9d0;
+    --shadow:0 18px 50px -22px rgba(0,0,0,.9);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 600px at 12% -12%, rgba(124,156,255,.16), transparent 60%),
+      radial-gradient(900px 520px at 92% -6%, rgba(167,139,250,.13), transparent 62%),
+      var(--bg);
+    color:var(--txt);line-height:1.55;
+    font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px 80px}
+
+  header.top{padding:56px 0 26px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);border:1px solid var(--line);background:rgba(255,255,255,.02);padding:6px 12px;border-radius:999px;
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+  h1{font-size:clamp(30px,4.6vw,46px);line-height:1.12;letter-spacing:-.02em;margin:18px 0 12px;font-weight:750}
+  h1 .grad{background:linear-gradient(92deg,var(--acc) 8%,var(--acc-2) 62%,var(--pink) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{color:var(--muted);max-width:74ch;font-size:15.5px;margin:0}
+  .lede b{color:var(--txt);font-weight:600}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:30px 0 34px}
+  .stat{background:linear-gradient(180deg,var(--card-hi),var(--card));border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .stat .n{font-size:26px;font-weight:750;letter-spacing:-.02em;line-height:1.1}
+  .stat .l{font-size:11.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;margin-top:4px}
+  .stat:nth-child(1) .n{color:var(--acc)}
+  .stat:nth-child(2) .n{color:var(--acc-2)}
+  .stat:nth-child(3) .n{color:var(--green)}
+  .stat:nth-child(4) .n{color:var(--amber)}
+
+  .toolbar{
+    display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:22px;
+    padding:0 0 6px;
+  }
+  .search{position:relative;flex:1 1 260px;max-width:340px}
+  .search input{
+    width:100%;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:11px;
+    padding:10px 12px 10px 36px;font-size:13.5px;outline:none;transition:border-color .18s,box-shadow .18s;
+  }
+  .search input:focus{border-color:#3b4a6e;box-shadow:0 0 0 3px rgba(124,156,255,.14)}
+  .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.5}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--muted);font-size:12.5px;padding:8px 13px;border-radius:999px;cursor:pointer;transition:.16s ease;user-select:none}
+  .chip:hover{color:var(--txt);border-color:#39425a}
+  .chip.on{background:rgba(124,156,255,.14);border-color:rgba(124,156,255,.55);color:#cfd9ff}
+
+  .legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 20px;font-size:11px;color:var(--dim);line-height:1.5}
+  .legend .item{display:inline-flex;align-items:center;gap:7px}
+  .legend .item .tag{flex:0 0 auto}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(350px,100%),1fr));gap:16px;align-items:start}
+  .pcard{
+    background:linear-gradient(180deg,var(--card-hi),var(--card));border:1px solid var(--line);border-radius:16px;
+    padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:13px;
+    transition:transform .18s ease,border-color .18s ease,box-shadow .18s;
+  }
+  .pcard:hover{transform:translateY(-2px);border-color:#313b52;box-shadow:0 22px 60px -26px rgba(0,0,0,.95)}
+  .phead{display:flex;align-items:center;gap:12px}
+  .avatar{width:42px;height:42px;flex:0 0 42px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-.02em;color:#08101d;border:1px solid rgba(255,255,255,.18)}
+  .pmeta{min-width:0;flex:1}
+  .pname{font-weight:650;font-size:15.5px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .psub{font-size:12px;color:var(--dim)}
+  .rank{font-size:11px;font-weight:700;color:var(--dim);border:1px solid var(--line-soft);border-radius:8px;padding:2px 7px}
+
+  .mlist{display:flex;flex-direction:column;gap:8px}
+  .mrow{display:flex;flex-direction:column;gap:7px;padding:11px 12px;border-radius:11px;background:rgba(255,255,255,.022);border:1px solid var(--line-soft)}
+  .mtop{display:flex;align-items:baseline;gap:8px}
+  .glyph{width:21px;height:21px;flex:0 0 21px;border-radius:6px;display:grid;place-items:center;font-size:10.5px;font-weight:800;color:#0a0f1a;align-self:center}
+  .mname{font-size:13.5px;font-weight:650;letter-spacing:-.01em;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mname a{color:inherit;text-decoration:none;border-bottom:1px dashed transparent;transition:.15s}
+  .mname a:hover{border-bottom-color:var(--dim)}
+  .mdate{font-size:10.5px;color:var(--muted);white-space:nowrap}
+  .mstats{display:flex;flex-wrap:wrap;gap:5px 6px;font-size:10.5px;color:var(--muted)}
+  .pill{padding:1px 7px;border-radius:6px;background:rgba(255,255,255,.045);border:1px solid var(--line-soft);white-space:nowrap}
+  .pill.c{color:#9fe3ff;background:rgba(56,217,208,.08);border-color:rgba(56,217,208,.18)}
+  .pill.p{color:#9ff0c4;background:rgba(61,220,151,.07);border-color:rgba(61,220,151,.18)}
+  .pill.k{color:#ffd9a3;background:rgba(245,179,74,.07);border-color:rgba(245,179,74,.18)}
+  .pill.n{color:var(--dim)}
+  .muse{font-size:11.5px;color:#a9b3c6;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .tags{display:flex;flex-wrap:wrap;gap:5px}
+  .tag{font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;padding:2.5px 7px;border-radius:5px;border:1px solid transparent}
+  .t-os{color:#7bf0bd;background:rgba(61,220,151,.1);border-color:rgba(61,220,151,.28)}
+  .t-prop{color:#ffc98a;background:rgba(245,179,74,.1);border-color:rgba(245,179,74,.26)}
+  .t-light{color:#9fe3ff;background:rgba(56,217,208,.1);border-color:rgba(56,217,208,.26)}
+  .t-prev{color:#ffb1d6;background:rgba(244,114,182,.1);border-color:rgba(244,114,182,.26)}
+  .t-pro{color:#c3b5ff;background:rgba(167,139,250,.12);border-color:rgba(167,139,250,.3)}
+  .t-fast{color:#ffe07a;background:rgba(245,220,74,.1);border-color:rgba(245,220,74,.26)}
+  .t-med{color:#8ff0e6;background:rgba(56,217,208,.08);border-color:rgba(56,217,208,.2)}
+  .t-nc{color:#ff9d9d;background:rgba(255,120,120,.09);border-color:rgba(255,120,120,.24)}
+
+  section.sec{margin-top:52px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+  h2{font-size:20px;letter-spacing:-.015em;margin:0;font-weight:700}
+  .sec-head p{margin:0;color:var(--dim);font-size:12.5px}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+  table{width:100%;border-collapse:collapse;font-size:12px;min-width:1080px}
+  thead th{
+    text-align:left;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:700;
+    padding:11px 10px;background:#151a25;border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  tbody td{padding:11px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover td{background:rgba(124,156,255,.045)}
+  td.org{font-weight:600;white-space:nowrap}
+  td.org .glyph{display:inline-grid;vertical-align:-5px;margin-right:8px;width:20px;height:20px;font-size:10px;border-radius:6px}
+  td.mdl{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:#cfd9ff;white-space:nowrap}
+  td.mdl a{color:inherit;text-decoration:none}
+  td.mdl a:hover{text-decoration:underline;text-decoration-style:dashed}
+  td.dt{color:var(--muted);white-space:nowrap}
+  td.cut{white-space:nowrap;color:var(--muted)}
+  td.cut .na{color:#454e60}
+  td.cost{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .price{font-weight:600;color:#dbe6ff}
+  .sub{display:block;font-size:10.5px;color:var(--dim);margin-top:2px}
+  td.ctx{white-space:nowrap;font-variant-numeric:tabular-nums;color:#cfd9ff;font-weight:600}
+  td.type{white-space:normal;width:118px}
+  td.type .tag{margin:0 3px 4px 0;display:inline-block;white-space:nowrap}
+  td.use{color:#b6c0d2;font-size:11.5px;line-height:1.45;min-width:210px;max-width:280px}
+  td.use b{color:var(--txt);font-weight:600}
+
+  .note{margin-top:44px;border:1px solid var(--line);border-left:3px solid var(--acc);background:linear-gradient(90deg,rgba(124,156,255,.07),transparent 70%);border-radius:12px;padding:16px 18px;color:var(--muted);font-size:12.5px}
+  .note b{color:var(--txt)}
+  .note code{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:#cfd9ff;background:rgba(255,255,255,.05);padding:1px 5px;border-radius:4px}
+  .note a{color:var(--acc);text-decoration:none}
+  .note a:hover{text-decoration:underline}
+  footer.fin{margin-top:34px;padding-top:20px;border-top:1px solid var(--line-soft);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--dim)}
+  .empty{display:none;padding:40px;text-align:center;color:var(--dim);border:1px dashed var(--line);border-radius:14px}
+
+  @media (max-width:720px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    header.top{padding-top:36px}
+    .toolbar{position:static;backdrop-filter:none;background:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <span class="eyebrow"><span class="dot"></span>Release tracker · last 12 months</span>
+    <h1>10 providers, <span class="grad">15 model releases</span> worth watching</h1>
+    <p class="lede">
+      The 10 most recently active providers, with each model's <b>cut-off date, token pricing,
+      context window and best-fit use case</b>. Window: <b>Dec 2025 – Dec 2026</b>. Sorted newest first.
+    </p>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><div class="n">10</div><div class="l">Providers</div></div>
+    <div class="stat"><div class="n">15</div><div class="l">Model releases</div></div>
+    <div class="stat"><div class="n">6</div><div class="l">Open source</div></div>
+    <div class="stat"><div class="n">$0.06</div><div class="l">Cheapest input / M</div></div>
+  </div>
+
+  <div class="toolbar">
+    <div class="search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="q" type="search" placeholder="Filter providers or models…" autocomplete="off" aria-label="Filter providers or models" />
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by tag">
+      <button class="chip on" data-f="all">All</button>
+      <button class="chip" data-f="os">Open source</button>
+      <button class="chip" data-f="prop">Proprietary</button>
+      <button class="chip" data-f="light">Lightweight</button>
+      <button class="chip" data-f="prev">Preview</button>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span class="item"><span class="tag t-os">Open source</span> weights downloadable (Apache 2.0, MIT or vendor open licence)</span>
+    <span class="item"><span class="tag t-prop">Proprietary</span> hosted API only, weights not released</span>
+    <span class="item"><span class="tag t-light">Lightweight</span> small or faster/cheaper tier</span>
+    <span class="item"><span class="tag t-prev">Preview</span> pre-GA: API, pricing or availability can still change</span>
+    <span class="item"><span class="tag t-nc">Non-commercial</span> weights usable, commercial use restricted</span>
+  </div>
+
+  <main class="grid" id="grid"></main>
+  <div class="empty" id="empty">Nothing matches that filter.</div>
+
+  <section class="sec">
+    <div class="sec-head">
+      <h2>Full comparison — all 15 releases</h2>
+      <p>Provider · model · released · cut-off · cost · context · type · when to use</p>
+    </div>
+    <div class="tablewrap">
+      <table id="tbl">
+        <thead>
+          <tr>
+            <th>Provider</th><th>Model</th><th>Released</th><th>Cut-off</th>
+            <th>Cost / 1M tokens</th><th>Context</th><th>Type</th><th>When to use</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="note">
+    <b>Notes on the data.</b>
+    Prices are USD per 1M tokens (input · output, with cached input in small text) from each model's
+    llm-stats page, Dec 2026. Cut-off is the published knowledge cut-off; <code>n/p</code> means the provider
+    hasn't published one. <b>Open source</b> here means the weights are downloadable under Apache 2.0, MIT or a
+    vendor open licence — "self-host" models have no official hosted price. <b>Preview</b> models are pre-GA:
+    usable today, but names, pricing and behaviour can still change. The source page only surfaces the newest
+    entries per provider, so this is <b>not</b> a complete 12-month catalogue.
+  </div>
+
+  <footer class="fin">
+    <span>Source: llm-stats.com — model pages &amp; LLM Updates</span>
+    <span>Compiled 11 Dec 2026</span>
+  </footer>
+</div>
+
+<script>
+/* ---------------- data ---------------- */
+const P = [
+  {
+    name:"Alibaba Cloud / Qwen Team", sub:"Alibaba Cloud · Hangzhou", color:"#8b7dff", glyph:"Q",
+    models:[
+      { id:"qwen4-35b-a3b", label:"Qwen4 35B-A3B", date:"2026-12-04", cut:"2026-05-18",
+        params:35e9, act:3e9, moe:true, ctx:"983K", price:{in:.06,out:.36,cache:.003},
+        tags:["os"],
+        use:"Best cheap multimodal default: 35B MoE at $0.06/$0.36 handles long docs, images and video at volume, and can be self-hosted." },
+      { id:"qwen4-max", label:"Qwen4 Max", date:"2026-11-16", cut:null,
+        params:2.4e12, act:71e9, moe:true, ctx:"984K", price:{in:1.5,out:4.5,cache:.075},
+        tags:["prop","pro"],
+        use:"Frontier 2.4T MoE for the hardest multimodal reasoning and agentic work; choose when quality beats $1.50/$4.50 per M." },
+      { id:"qwen4-max-preview", label:"Qwen4 Max Preview", date:"2026-11-11", cut:null,
+        params:null, act:null, moe:true, ctx:null, price:null,
+        tags:["prop","prev"],
+        use:"Early look at the next flagship for coding, design and video reasoning — evaluate it, don't ship production traffic." }
+    ]
+  },
+  {
+    name:"Google", sub:"Google DeepMind · Health AI", color:"#7cb2ff", glyph:"G",
+    models:[
+      { id:"medgemma-2-26b-a4b-it", label:"MedGemma 2 26B-A4B-IT", date:"2026-12-03", cut:null,
+        params:25.2e9, act:3.8e9, moe:true, ctx:"256K", price:null,
+        tags:["os","med","nc"],
+        use:"Server-scale clinical model for radiology, pathology and EHR text at 256K context; needs validation, not clinical-grade by itself." },
+      { id:"medgemma-2-e4b-it", label:"MedGemma 2 E4B-IT", date:"2026-12-03", cut:null,
+        params:8e9, act:null, moe:false, ctx:"128K", price:null,
+        tags:["os","med","nc","light"],
+        use:"Compact 4B-effective medical model for on-device and edge health assistants at 128K context." },
+      { id:"gemini-4-hydrogen", label:"Gemini 4 Hydrogen", date:"2026-11-12", cut:null,
+        params:2.8e12, act:null, moe:false, ctx:"1.0M", price:{in:1.5,out:7.5,cache:.075},
+        tags:["prop","light"],
+        use:"Gemini 4 tier for everyday coding and agentic workflows with 1M context at mid-tier pricing." }
+    ]
+  },
+  {
+    name:"MiniMax", sub:"MiniMax · Shanghai", color:"#ff8fb1", glyph:"M",
+    models:[
+      { id:"minimax-m4", label:"MiniMax M4", date:"2026-12-03", cut:null,
+        params:2.74e12, act:66e9, moe:true, ctx:"1M", price:{in:.8,out:3.1,cache:.05},
+        tags:["prop","light"],
+        use:"2.74T multimodal flagship at $0.80/$3.10 for 1M-token agents — long-context work on a budget." }
+    ]
+  },
+  {
+    name:"Zhipu AI", sub:"Z.ai / Zhipu AI", color:"#6fe0c8", glyph:"Z",
+    models:[
+      { id:"glm-5.4", label:"GLM-5.4", date:"2026-12-02", cut:null,
+        params:null, act:null, moe:false, ctx:"1M", price:{in:1.4,out:4.4,cache:.26},
+        tags:["prop"],
+        use:"Loop-Transformer flagship for agentic coding and long repository work at 1M context." }
+    ]
+  },
+  {
+    name:"Amazon", sub:"Amazon Frontier Model Research", color:"#ffb35c", glyph:"A",
+    models:[
+      { id:"ergo-1.0", label:"Ergo 1.0", date:"2026-12-01", cut:null,
+        params:1.1e12, act:55e9, moe:true, ctx:"1.0M", price:{in:1,out:3,cache:.03},
+        tags:["os"],
+        use:"Open-source 1.1T agentic reasoner for on-prem and regulated deployments that need 1M context." }
+    ]
+  },
+  {
+    name:"Thinking Machines Lab", sub:"Thinking Machines Lab", color:"#c7a8ff", glyph:"T",
+    models:[
+      { id:"inkling-2-mini", label:"Inkling 2 Mini", date:"2026-11-20", cut:null,
+        params:26.4e9, act:3.4e9, moe:true, ctx:"1M", price:{in:.15,out:.5,cache:.015},
+        tags:["os","light"],
+        use:"Cheap Apache-2.0 multimodal mini for high-throughput assistants and local deployments." }
+    ]
+  },
+  {
+    name:"Microsoft", sub:"Windows Applied Sciences Group", color:"#68c8ff", glyph:"μ",
+    models:[
+      { id:"aion-1.0-instruct", label:"Aion 1.0 Instruct", date:"2026-11-18", cut:"2025-12-01",
+        params:2.3e9, act:null, moe:false, ctx:null, price:null,
+        tags:["os","light"],
+        use:"2.3B MIT small model for Windows and edge assistants; CPU-friendly, not for frontier tasks." }
+    ]
+  },
+  {
+    name:"OpenAI", sub:"OpenAI", color:"#9ee7d5", glyph:"O",
+    models:[
+      { id:"gpt-6.2-astra", label:"GPT-6.2 Astra", date:"2026-11-17", cut:"2026-05-18",
+        params:null, act:null, moe:false, ctx:"1.1M", price:{in:8,out:40,cache:.4},
+        tags:["prop","pro"],
+        use:"Premium pick for long-horizon coding, computer use, science and slide/spreadsheet generation." },
+      { id:"gpt-6.2-sol", label:"GPT-6.2 Sol", date:"2026-11-17", cut:"2026-06-01",
+        params:null, act:null, moe:false, ctx:"1.1M", price:{in:2,out:10,cache:.1},
+        tags:["prop"],
+        use:"Daily driver: GPT-6.2 quality at $2/$10 for coding, writing and high-volume agents." }
+    ]
+  },
+  {
+    name:"Tencent", sub:"Tencent Hunyuan", color:"#7ea6ff", glyph:"H",
+    models:[
+      { id:"hy4-flash", label:"Hunyuan 4 Flash", date:"2026-11-16", cut:null,
+        params:224e9, act:12e9, moe:true, ctx:"960K", price:{in:.07,out:.281,cache:.003},
+        tags:["fast"],
+        use:"Cheapest large-context tier: classification, RAG and summarisation at scale for $0.07/$0.28." }
+    ]
+  },
+  {
+    name:"Baidu", sub:"Baidu ERNIE", color:"#7fd1ff", glyph:"B",
+    models:[
+      { id:"ernie-5.5-flash-preview", label:"ERNIE 5.5 Flash Preview", date:"2026-11-11", cut:null,
+        params:280e9, act:14e9, moe:true, ctx:"1.0M", price:{in:.28,out:1.13,cache:.028},
+        tags:["prop","prev","fast"],
+        use:"Baidu Flash preview for low-cost Chinese-language document Q&A at 1M context; preview status." }
+    ]
+  }
+];
+
+/* ---------------- helpers ---------------- */
+const TAG_LABEL = { os:"Open source", prop:"Proprietary", light:"Lightweight", prev:"Preview", pro:"Pro", fast:"Fast", med:"Medical", nc:"Non-commercial" };
+const TAG_CLASS = { os:"t-os", prop:"t-prop", light:"t-light", prev:"t-prev", pro:"t-pro", fast:"t-fast", med:"t-med", nc:"t-nc" };
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const TODAY = new Date(2026, 11, 11);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+const money = n => {
+  if (n < 1) return "$" + n.toFixed(3).replace(/0+$/,"").replace(/\.$/,"");
+  return "$" + n.toFixed(2).replace(/0+$/,"").replace(/\.$/,"");
+};
+const fmtDate = iso => { const [y,m,d] = iso.split("-").map(Number); return `${MONTHS[m-1]} ${d}, ${y}`; };
+const fmtCut = iso => { if (!iso) return null; const [y,m] = iso.split("-").map(Number); return `${MONTHS[m-1]} ${y}`; };
+function ago(iso){
+  const [y,m,d] = iso.split("-").map(Number);
+  const days = Math.round((TODAY - new Date(y, m-1, d)) / 864e5);
+  if (days <= 0) return "today";
+  if (days === 1) return "1 day ago";
+  if (days < 14) return days + " days ago";
+  return Math.round(days/7) + " weeks ago";
+}
+function fmtParams(n){
+  if (n == null) return null;
+  if (n >= 1e12) return +(n/1e12).toFixed(2) + "T";
+  if (n >= 1e9) return +(n/1e9).toFixed(1) + "B";
+  return +(n/1e6).toFixed(0) + "M";
+}
+function sizeLabel(m){
+  if (!m.params) return null;
+  const p = fmtParams(m.params);
+  const a = m.act ? `/${fmtParams(m.act)} act` : "";
+  return (m.moe ? "MoE " : "") + p + a;
+}
+function tagsHtml(tags){
+  return `<div class="tags">${tags.map(t => `<span class="tag ${TAG_CLASS[t]}">${TAG_LABEL[t]}</span>`).join("")}</div>`;
+}
+
+/* ---------------- cards ---------------- */
+const grid = document.getElementById("grid");
+const empty = document.getElementById("empty");
+
+grid.innerHTML = P.map((p, idx) => `
+  <article class="pcard"
+    data-name="${esc((p.name + " " + p.sub + " " + p.models.map(m => m.label + " " + m.id).join(" ")).toLowerCase())}"
+    data-tags="${[...new Set(p.models.flatMap(m => m.tags))].join(" ")}">
+    <div class="phead">
+      <div class="avatar" style="background:${p.color}">${esc(p.glyph)}</div>
+      <div class="pmeta">
+        <div class="pname">${esc(p.name)}</div>
+        <div class="psub">${esc(p.sub)} · ${p.models.length} release${p.models.length > 1 ? "s" : ""}</div>
+      </div>
+      <span class="rank">#${idx + 1}</span>
+    </div>
+    <div class="mlist">
+      ${p.models.map(m => {
+        const cut = fmtCut(m.cut);
+        const cost = m.price ? `${money(m.price.in)} in · ${money(m.price.out)} out`
+                             : (m.tags.includes("os") ? "self-host" : "price n/p");
+        return `
+        <div class="mrow">
+          <div class="mtop">
+            <span class="glyph" style="background:${p.color}">${esc(m.label[0])}</span>
+            <div class="mname"><a href="https://llm-stats.com/models/${esc(m.id)}" target="_blank" rel="noopener" title="${esc(m.use)}">${esc(m.label)}</a></div>
+            <span class="mdate">${fmtDate(m.date)}</span>
+          </div>
+          <div class="mstats">
+            ${sizeLabel(m) ? `<span class="pill">${sizeLabel(m)}</span>` : ""}
+            <span class="pill c">${m.ctx ? esc(m.ctx) + " ctx" : "ctx n/p"}</span>
+            <span class="pill ${m.price || m.tags.includes("os") ? "p" : "n"}">${cost}</span>
+            <span class="pill ${cut ? "k" : "n"}">cut-off ${cut ?? "n/p"}</span>
+          </div>
+          <div class="muse">${esc(m.use)}</div>
+          ${tagsHtml(m.tags)}
+        </div>`;
+      }).join("")}
+    </div>
+  </article>
+`).join("");
+
+/* ---------------- table ---------------- */
+const rows = P.flatMap((p, pi) => p.models.map(m => ({ ...m, provider:p.name, color:p.color, pi })))
+  .sort((a, b) => b.date.localeCompare(a.date) || a.provider.localeCompare(b.provider));
+
+document.querySelector("#tbl tbody").innerHTML = rows.map(m => {
+  const cut = fmtCut(m.cut);
+  const cost = m.price
+    ? `<span class="price">${money(m.price.in)} in · ${money(m.price.out)} out</span><span class="sub">cached ${money(m.price.cache)} /M</span>`
+    : m.tags.includes("os")
+      ? `<span class="price">self-host</span><span class="sub">open source · no hosted price</span>`
+      : `<span class="price" style="color:#6b7488">n/p</span><span class="sub">no public price</span>`;
+  return `
+  <tr>
+    <td class="org"><span class="glyph" style="background:${m.color}">${esc(m.provider[0])}</span>${esc(m.provider)}</td>
+    <td class="mdl"><a href="https://llm-stats.com/models/${esc(m.id)}" target="_blank" rel="noopener">${esc(m.label)}</a></td>
+    <td class="dt">${fmtDate(m.date)}<span class="sub">${ago(m.date)}</span></td>
+    <td class="cut">${cut ? cut : '<span class="na">n/p</span>'}</td>
+    <td class="cost">${cost}</td>
+    <td class="ctx">${m.ctx ? esc(m.ctx) : '<span style="color:#454e60">n/p</span>'}</td>
+    <td class="type">${m.tags.map(t => `<span class="tag ${TAG_CLASS[t]}">${TAG_LABEL[t]}</span>`).join("")}</td>
+    <td class="use">${esc(m.use)}</td>
+  </tr>`;
+}).join("");
+
+/* ---------------- filtering ---------------- */
+const cards = [...grid.querySelectorAll(".pcard")];
+let filter = "all", query = "";
+function apply(){
+  let shown = 0;
+  cards.forEach(c => {
+    const ok = (!query || c.dataset.name.includes(query)) &&
+               (filter === "all" || c.dataset.tags.split(" ").includes(filter));
+    c.style.display = ok ? "" : "none";
+    if (ok) shown++;
+  });
+  empty.style.display = shown ? "none" : "block";
+}
+document.getElementById("q").addEventListener("input", e => { query = e.target.value.trim().toLowerCase(); apply(); });
+document.getElementById("chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  [...e.currentTarget.children].forEach(c => c.classList.toggle("on", c === b));
+  filter = b.dataset.f; apply();
+});
+</script>
+</body>
+</html>
